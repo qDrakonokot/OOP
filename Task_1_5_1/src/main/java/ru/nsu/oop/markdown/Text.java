@@ -100,4 +100,37 @@ public final class Text extends InlineElement {
         }
     }
 
+    public static final class Strikethrough extends InlineElement {
+        private final InlineElement content;
+
+        public Strikethrough(String value) {
+            this(new Text(value));
+        }
+
+        public Strikethrough(InlineElement content) {
+            if (content == null) {
+                throw new IllegalArgumentException("Передан null вместо корректного строчного " +
+                        "элемента");
+            }
+
+            this.content = content;
+        }
+
+        @Override
+        public String toMarkdown() {
+            return "~~" + content.toMarkdown() + "~~";
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (o == null || getClass() != o.getClass()) return false;
+            Strikethrough italic = (Strikethrough) o;
+            return Objects.equals(content, italic.content);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(content);
+        }
+    }
 }

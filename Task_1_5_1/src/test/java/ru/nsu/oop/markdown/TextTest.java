@@ -96,4 +96,11 @@ class TextTest {
         assertEquals(boldOutside.hashCode(), sameStructure.hashCode());
         assertNotEquals(boldOutside, italicOutside);
     }
+
+    @Test
+    void rendersStrikethroughAroundItalic() {
+        var text = new Text.Strikethrough(new Text.Italic("слово"));
+
+        assertEquals("~~_слово_~~", text.toMarkdown());
+    }
 }
