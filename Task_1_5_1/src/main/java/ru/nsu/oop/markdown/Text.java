@@ -33,4 +33,17 @@ public class Text extends Element {
     public int hashCode() {
         return Objects.hashCode(value);
     }
+
+    public static class Bold extends Text {
+
+        public Bold(String value) {
+            super(value);
+        }
+
+        @Override
+        public String toMarkdown() {
+            return "**" + super.toMarkdown() + "**";
+        }
+
+    }
 }
