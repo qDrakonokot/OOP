@@ -2,7 +2,7 @@ package ru.nsu.oop.markdown;
 
 public abstract class Element {
 
-    abstract String toMarkdown();
+    public abstract String toMarkdown();
 
     @Override
     public String toString() {
