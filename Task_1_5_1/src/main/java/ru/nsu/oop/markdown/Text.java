@@ -31,41 +31,22 @@ public final class Text extends InlineElement {
         return Objects.hashCode(value);
     }
 
-    public static final class Bold extends InlineElement {
-
-        private final InlineElement content;
+    public static final class Bold extends FormattedText {
 
         public Bold(String value) {
             this(new Text(value));
         }
 
         public Bold(InlineElement content) {
-            if (content == null) {
-                throw new IllegalArgumentException("Передан null вместо корректного строчного " +
-                        "элемента");
-            }
-
-            this.content = content;
+            super(content);
         }
 
         @Override
-        public String toMarkdown() {
-            return "**" + content.toMarkdown() + "**";
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (o == null || getClass() != o.getClass()) return false;
-            Bold bold = (Bold) o;
-            return Objects.equals(content, bold.content);
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hashCode(content);
+        protected String marker() {
+            return "**";
         }
     }
-    
+
     public static final class Italic extends InlineElement {
         private final InlineElement content;
 
@@ -126,6 +107,37 @@ public final class Text extends InlineElement {
             if (o == null || getClass() != o.getClass()) return false;
             Strikethrough italic = (Strikethrough) o;
             return Objects.equals(content, italic.content);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(content);
+        }
+    }
+
+    private abstract static class FormattedText extends InlineElement {
+        private final InlineElement content;
+
+        public FormattedText(InlineElement content) {
+            if (content == null) {
+                throw new IllegalArgumentException("Передан null вместо корректного строчного " +
+                        "элемента");
+            }
+
+            this.content = content;
+        }
+
+        protected abstract String marker();
+
+        public String toMarkdown() {
+            return marker() + content.toMarkdown() + marker();
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (o == null || getClass() != o.getClass()) return false;
+            FormattedText that = (FormattedText) o;
+            return Objects.equals(content, that.content);
         }
 
         @Override
