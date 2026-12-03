@@ -53,4 +53,30 @@ class TextTest {
         assertNotEquals(first, new Text.Bold("9"));
         assertNotEquals(first, new Text("8"));
     }
+
+    @Test
+    void boldBuiltFromStringEqualsBoldBuiltFromText() {
+        Text.Bold fromString = new Text.Bold("8");
+        Text.Bold fromElement = new Text.Bold(new Text("8"));
+
+        assertEquals("**8**", fromElement.toMarkdown());
+        assertEquals(fromElement, fromString);
+        assertEquals(fromElement.hashCode(), fromString.hashCode());
+    }
+
+    @Test
+    void boldRejectsNullContent() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Text.Bold((InlineElement) null));
+    }
+
+    @Test
+    void boldPreservesStructureEvenWhenMarkdownMatches() {
+        var nested = new Text.Bold(new Text.Bold("8"));
+        var literal = new Text.Bold("**8**");
+
+        assertEquals(nested.toMarkdown(), literal.toMarkdown());
+        assertNotEquals(nested, literal);
+    }
+
 }

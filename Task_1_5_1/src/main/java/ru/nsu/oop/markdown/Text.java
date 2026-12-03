@@ -2,7 +2,7 @@ package ru.nsu.oop.markdown;
 
 import java.util.Objects;
 
-public class Text extends Element {
+public final class Text extends InlineElement {
 
     private final String value;
 
@@ -21,11 +21,7 @@ public class Text extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        Text text = (Text) o;
+        if (!(o instanceof Text text)) return false;
         return Objects.equals(value, text.value);
     }
 
@@ -34,16 +30,37 @@ public class Text extends Element {
         return Objects.hashCode(value);
     }
 
-    public static class Bold extends Text {
+    public final static class Bold extends InlineElement {
+
+        private final InlineElement content;
 
         public Bold(String value) {
-            super(value);
+            this(new Text(value));
+        }
+
+        public Bold(InlineElement content) {
+            if (content == null) {
+                throw new IllegalArgumentException("Передан null вместо корректного строчного " +
+                        "элемента");
+            }
+
+            this.content = content;
         }
 
         @Override
         public String toMarkdown() {
-            return "**" + super.toMarkdown() + "**";
+            return "**" + content.toMarkdown() + "**";
         }
 
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof Bold bold)) return false;
+            return Objects.equals(content, bold.content);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(content);
+        }
     }
 }
