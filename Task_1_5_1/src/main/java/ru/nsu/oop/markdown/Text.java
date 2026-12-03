@@ -30,7 +30,7 @@ public final class Text extends InlineElement {
         return Objects.hashCode(value);
     }
 
-    public final static class Bold extends InlineElement {
+    public static final class Bold extends InlineElement {
 
         private final InlineElement content;
 
@@ -56,6 +56,39 @@ public final class Text extends InlineElement {
         public boolean equals(Object o) {
             if (!(o instanceof Bold bold)) return false;
             return Objects.equals(content, bold.content);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(content);
+        }
+    }
+    
+    public static final class Italic extends InlineElement {
+        private final InlineElement content;
+
+        public Italic(String value) {
+            this(new Text(value));
+        }
+
+        public Italic(InlineElement content) {
+            if (content == null) {
+                throw new IllegalArgumentException("Передан null вместо корректного строчного " +
+                        "элемента");
+            }
+
+            this.content = content;
+        }
+
+        @Override
+        public String toMarkdown() {
+            return "_" + content.toMarkdown() + "_";
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof Italic italic)) return false;
+            return Objects.equals(content, italic.content);
         }
 
         @Override

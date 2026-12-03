@@ -79,4 +79,21 @@ class TextTest {
         assertNotEquals(nested, literal);
     }
 
+    @Test
+    void rendersItalicInsideBold() {
+        var element = new Text.Bold(new Text.Italic("слово"));
+
+        assertEquals("**_слово_**", element.toMarkdown());
+    }
+
+    @Test
+    void formattingOrderMattersForEquality() {
+        var boldOutside = new Text.Bold(new Text.Italic("слово"));
+        var sameStructure = new Text.Bold(new Text.Italic("слово"));
+        var italicOutside = new Text.Italic(new Text.Bold("слово"));
+
+        assertEquals(boldOutside, sameStructure);
+        assertEquals(boldOutside.hashCode(), sameStructure.hashCode());
+        assertNotEquals(boldOutside, italicOutside);
+    }
 }
