@@ -21,7 +21,9 @@ public final class Text extends InlineElement {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Text text = (Text) o;
         return Objects.equals(value, text.value);
     }
@@ -47,81 +49,61 @@ public final class Text extends InlineElement {
         }
     }
 
-    public static final class Italic extends InlineElement {
-        private final InlineElement content;
+    public static final class Italic extends FormattedText {
 
         public Italic(String value) {
             this(new Text(value));
         }
 
         public Italic(InlineElement content) {
-            if (content == null) {
-                throw new IllegalArgumentException("Передан null вместо корректного строчного " +
-                        "элемента");
-            }
-
-            this.content = content;
+            super(content);
         }
 
         @Override
-        public String toMarkdown() {
-            return "_" + content.toMarkdown() + "_";
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (o == null || getClass() != o.getClass()) return false;
-            Italic italic = (Italic) o;
-            return Objects.equals(content, italic.content);
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hashCode(content);
+        protected String marker() {
+            return "_";
         }
     }
 
-    public static final class Strikethrough extends InlineElement {
-        private final InlineElement content;
+    public static final class Strikethrough extends FormattedText {
 
         public Strikethrough(String value) {
             this(new Text(value));
         }
 
         public Strikethrough(InlineElement content) {
-            if (content == null) {
-                throw new IllegalArgumentException("Передан null вместо корректного строчного " +
-                        "элемента");
-            }
-
-            this.content = content;
+            super(content);
         }
 
         @Override
-        public String toMarkdown() {
-            return "~~" + content.toMarkdown() + "~~";
+        protected String marker() {
+            return "~~";
+        }
+    }
+
+    public static final class Code extends FormattedText {
+        public Code(String value) {
+            this(new Text(value));
+        }
+
+        public Code(InlineElement content) {
+            super(content);
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (o == null || getClass() != o.getClass()) return false;
-            Strikethrough italic = (Strikethrough) o;
-            return Objects.equals(content, italic.content);
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hashCode(content);
+        protected String marker() {
+            return "`";
         }
     }
 
     private abstract static class FormattedText extends InlineElement {
+
         private final InlineElement content;
 
         public FormattedText(InlineElement content) {
             if (content == null) {
-                throw new IllegalArgumentException("Передан null вместо корректного строчного " +
-                        "элемента");
+                throw new IllegalArgumentException("Передан null вместо корректного строчного "
+                    + "элемента");
             }
 
             this.content = content;
@@ -129,13 +111,16 @@ public final class Text extends InlineElement {
 
         protected abstract String marker();
 
+        @Override
         public String toMarkdown() {
             return marker() + content.toMarkdown() + marker();
         }
 
         @Override
         public boolean equals(Object o) {
-            if (o == null || getClass() != o.getClass()) return false;
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
             FormattedText that = (FormattedText) o;
             return Objects.equals(content, that.content);
         }

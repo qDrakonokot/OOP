@@ -103,4 +103,11 @@ class TextTest {
 
         assertEquals("~~_слово_~~", text.toMarkdown());
     }
+
+    @Test
+    void rendersMarkdownSymbolsInsideInlineCode() {
+        var code = new Text.Code("**важно**");
+
+        assertEquals("`**важно**`", code.toMarkdown());
+    }
 }
