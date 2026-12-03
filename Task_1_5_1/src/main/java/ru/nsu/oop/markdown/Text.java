@@ -21,7 +21,8 @@ public final class Text extends InlineElement {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Text text)) return false;
+        if (o == null || getClass() != o.getClass()) return false;
+        Text text = (Text) o;
         return Objects.equals(value, text.value);
     }
 
@@ -54,7 +55,8 @@ public final class Text extends InlineElement {
 
         @Override
         public boolean equals(Object o) {
-            if (!(o instanceof Bold bold)) return false;
+            if (o == null || getClass() != o.getClass()) return false;
+            Bold bold = (Bold) o;
             return Objects.equals(content, bold.content);
         }
 
@@ -87,7 +89,8 @@ public final class Text extends InlineElement {
 
         @Override
         public boolean equals(Object o) {
-            if (!(o instanceof Italic italic)) return false;
+            if (o == null || getClass() != o.getClass()) return false;
+            Italic italic = (Italic) o;
             return Objects.equals(content, italic.content);
         }
 
@@ -96,4 +99,5 @@ public final class Text extends InlineElement {
             return Objects.hashCode(content);
         }
     }
+
 }
