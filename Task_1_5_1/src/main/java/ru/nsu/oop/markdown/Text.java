@@ -33,74 +33,12 @@ public final class Text extends InlineElement {
         return Objects.hashCode(value);
     }
 
-    public static final class Bold extends FormattedText {
-
-        public Bold(String value) {
-            this(new Text(value));
-        }
-
-        public Bold(InlineElement content) {
-            super(content);
-        }
-
-        @Override
-        protected String marker() {
-            return "**";
-        }
-    }
-
-    public static final class Italic extends FormattedText {
-
-        public Italic(String value) {
-            this(new Text(value));
-        }
-
-        public Italic(InlineElement content) {
-            super(content);
-        }
-
-        @Override
-        protected String marker() {
-            return "_";
-        }
-    }
-
-    public static final class Strikethrough extends FormattedText {
-
-        public Strikethrough(String value) {
-            this(new Text(value));
-        }
-
-        public Strikethrough(InlineElement content) {
-            super(content);
-        }
-
-        @Override
-        protected String marker() {
-            return "~~";
-        }
-    }
-
-    public static final class Code extends FormattedText {
-        public Code(String value) {
-            this(new Text(value));
-        }
-
-        public Code(InlineElement content) {
-            super(content);
-        }
-
-        @Override
-        protected String marker() {
-            return "`";
-        }
-    }
 
     private abstract static class FormattedText extends InlineElement {
 
         private final InlineElement content;
 
-        public FormattedText(InlineElement content) {
+        protected FormattedText(InlineElement content) {
             if (content == null) {
                 throw new IllegalArgumentException("Передан null вместо корректного строчного "
                     + "элемента");
@@ -130,4 +68,72 @@ public final class Text extends InlineElement {
             return Objects.hashCode(content);
         }
     }
+
+
+    public static final class Bold extends FormattedText {
+
+        public Bold(String value) {
+            this(new Text(value));
+        }
+
+        public Bold(InlineElement content) {
+            super(content);
+        }
+
+        @Override
+        protected String marker() {
+            return "**";
+        }
+    }
+
+
+    public static final class Italic extends FormattedText {
+
+        public Italic(String value) {
+            this(new Text(value));
+        }
+
+        public Italic(InlineElement content) {
+            super(content);
+        }
+
+        @Override
+        protected String marker() {
+            return "_";
+        }
+    }
+
+
+    public static final class Strikethrough extends FormattedText {
+
+        public Strikethrough(String value) {
+            this(new Text(value));
+        }
+
+        public Strikethrough(InlineElement content) {
+            super(content);
+        }
+
+        @Override
+        protected String marker() {
+            return "~~";
+        }
+    }
+
+
+    public static final class Code extends FormattedText {
+        public Code(String value) {
+            this(new Text(value));
+        }
+
+        public Code(InlineElement content) {
+            super(content);
+        }
+
+        @Override
+        protected String marker() {
+            return "`";
+        }
+    }
+
 }
