@@ -1,0 +1,38 @@
+package ru.nsu.oop.markdown;
+
+import java.util.Objects;
+
+public final class Image extends InlineElement {
+
+    private final String altText;
+    private final String destination;
+
+    public Image(String altText, String destination) {
+        if (!isSingleLine(destination) || !isSingleLine(altText)) {
+            throw new IllegalArgumentException("Невалидные параметры в конструкторе изображения");
+        }
+
+        this.altText = altText;
+        this.destination = destination;
+    }
+
+    @Override
+    public String toMarkdown() {
+        return "![" + altText + "]" + "(" + MarkdownDestination.render(destination) + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Image image = (Image) o;
+        return Objects.equals(altText, image.altText) && Objects.equals(destination,
+            image.destination);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(altText, destination);
+    }
+}
