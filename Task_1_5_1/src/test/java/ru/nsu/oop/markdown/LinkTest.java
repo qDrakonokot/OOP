@@ -1,0 +1,39 @@
+package ru.nsu.oop.markdown;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+
+class LinkTest {
+
+    @Test
+    void rendersLinkWithFormattedLabelInsideHeading() {
+        var link = new Link(new Text.Bold("Установка"), "docs/setup.md");
+
+        assertEquals("## [**Установка**](docs/setup.md)",
+            new Heading(2, link).toMarkdown());
+    }
+
+    @Test
+    void comparesBothLabelAndDestination() {
+        var link = new Link(new Text("Глава"), "one.md");
+        var copy = new Link(new Text("Глава"), "one.md");
+
+        assertEquals(link, copy);
+        assertEquals(link.hashCode(), copy.hashCode());
+        assertNotEquals(link, new Link(new Text("Глава"), "two.md"));
+        assertNotEquals(link, new Link(new Text("Введение"), "one.md"));
+    }
+
+    @Test
+    void rejectsMissingLabelAndInvalidDestination() {
+        var label = new Text("Глава");
+
+        assertThrows(IllegalArgumentException.class, () -> new Link(null, "one.md"));
+        assertThrows(IllegalArgumentException.class, () -> new Link(label, null));
+        assertThrows(IllegalArgumentException.class, () -> new Link(label, "one\n.md"));
+    }
+
+}
