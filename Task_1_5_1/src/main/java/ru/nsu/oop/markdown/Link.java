@@ -39,9 +39,10 @@ public class Link extends InlineElement {
     private String renderDestination() {
         String res = destination;
 
+        res = res.replace("\\", "\\\\");
         res = res.replace("<", "\\<");
         res = res.replace(">", "\\>");
-        if (res.contains(" ") || res.contains(")") || res.contains("(")) {
+        if (res.contains("\t") || res.contains(" ") || res.contains(")") || res.contains("(")) {
             res = "<" + res + ">";
         }
 

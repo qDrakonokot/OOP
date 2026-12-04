@@ -49,4 +49,20 @@ class LinkTest {
 
         assertEquals("[План](<docs/my plan.md>)", link.toMarkdown());
     }
+
+    @Test
+    void preservesBackslashBeforeAngleBracket() {
+        var link = new Link(new Text("Файл"), "docs/a\\> b.md");
+
+        // Две черты кодируют исходную черту, третья экранирует знак >.
+        String escapedPart = "\\".repeat(3) + ">";
+        assertEquals("[Файл](<docs/a" + escapedPart + " b.md>)", link.toMarkdown());
+    }
+
+    @Test
+    void wrapsDestinationContainingTab() {
+        var link = new Link(new Text("Файл"), "docs/a\tb.md");
+
+        assertEquals("[Файл](<docs/a\tb.md>)", link.toMarkdown());
+    }
 }
