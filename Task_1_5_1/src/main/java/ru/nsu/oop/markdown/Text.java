@@ -9,7 +9,7 @@ public final class Text extends InlineElement {
 
     public Text(String value) {
         if (!isSingleLine(value)) {
-            throw new IllegalArgumentException("Передан null, вместо валидного текста.");
+            throw new IllegalArgumentException("Текст должен быть строкой без переносов.");
         }
 
         this.value = value;
