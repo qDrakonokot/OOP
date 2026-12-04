@@ -17,7 +17,7 @@ public final class Text extends InlineElement {
 
     @Override
     public String toMarkdown() {
-        return value;
+        return MarkdownPunctuation.escapeBrackets(value);
     }
 
     @Override

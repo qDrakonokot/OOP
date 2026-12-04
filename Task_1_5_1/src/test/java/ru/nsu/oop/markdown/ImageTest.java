@@ -21,4 +21,18 @@ class ImageTest {
         assertEquals("[![Логотип НГУ](<images/nsu logo.png>)](index.md)",
             link.toMarkdown());
     }
+
+    @Test
+    void escapesBracketsInImageDescription() {
+        var image = new Image("Схема [A] справа", "pic.png");
+
+        assertEquals("![Схема \\[A\\] справа](pic.png)", image.toMarkdown());
+    }
+
+    @Test
+    void preservesFormattingAroundTextWithBracket() {
+        var link = new Link(new Text.Bold("См. ] справа"), "help.md");
+
+        assertEquals("[**См. \\] справа**](help.md)", link.toMarkdown());
+    }
 }

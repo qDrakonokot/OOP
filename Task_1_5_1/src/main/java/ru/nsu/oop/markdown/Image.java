@@ -18,7 +18,8 @@ public final class Image extends InlineElement {
 
     @Override
     public String toMarkdown() {
-        return "![" + altText + "]" + "(" + MarkdownDestination.render(destination) + ")";
+        return "![" + MarkdownPunctuation.escapeBrackets(altText) + "]"
+            + "(" + MarkdownDestination.render(destination) + ")";
     }
 
     @Override

@@ -2,10 +2,13 @@ package ru.nsu.oop.markdown;
 
 final class MarkdownDestination {
 
-    static String render(String destination) {
-        String res = destination;
+    private MarkdownDestination() {
 
-        res = res.replace("\\", "\\\\");
+    }
+
+    static String render(String destination) {
+        String res = destination.replace("\\", "\\\\");
+
         res = res.replace("<", "\\<");
         res = res.replace(">", "\\>");
         if (res.contains("\t") || res.contains(" ") || res.contains(")") || res.contains("(")) {

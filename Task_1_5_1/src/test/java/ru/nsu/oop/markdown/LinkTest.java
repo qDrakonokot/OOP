@@ -65,4 +65,14 @@ class LinkTest {
 
         assertEquals("[Файл](<docs/a\tb.md>)", link.toMarkdown());
     }
+
+    @Test
+    void escapesUserBracketOnceInsideLinkedImage() {
+        var image = new Image("Схема \\]", "diagram.png");
+        var link = new Link(image, "guide.md");
+
+        String escapedAlt = "Схема " + "\\".repeat(3) + "]";
+        assertEquals("[![" + escapedAlt + "](diagram.png)](guide.md)",
+            link.toMarkdown());
+    }
 }
