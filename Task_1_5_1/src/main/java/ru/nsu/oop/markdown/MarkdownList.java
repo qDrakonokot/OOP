@@ -92,7 +92,7 @@ public final class MarkdownList extends Element {
 
         public Builder(Kind kind) {
             if (kind == null) {
-                throw new IllegalArgumentException("Невалидный тип спика");
+                throw new IllegalArgumentException("Невалидный тип списка");
             }
 
             this.kind = kind;
