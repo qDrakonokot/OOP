@@ -9,7 +9,8 @@ public final class Heading extends Element {
 
     public Heading(int headingLevel, InlineElement content) {
         if (headingLevel < 1 || headingLevel > 6 || content == null) {
-            throw new IllegalArgumentException("Переданы невалидные аргументы в конструктор заголовка.");
+            throw new IllegalArgumentException(
+                "Переданы невалидные аргументы в конструктор заголовка.");
         }
 
         this.content = content;

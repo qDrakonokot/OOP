@@ -10,14 +10,10 @@ public final class MarkdownList extends Element {
     private final Kind kind;
     private final List<ListItem> elements;
 
-    public enum Kind {
-        ORDERED,
-        UNORDERED
-    }
-
     public MarkdownList(Kind kind, List<? extends ListItem> elements) {
         if (kind == null || elements == null) {
-            throw new IllegalArgumentException("Переданы невалидные аргументы в конструктор списка");
+            throw new IllegalArgumentException(
+                "Переданы невалидные аргументы в конструктор списка");
         }
         for (ListItem item : elements) {
             if (item == null) {
@@ -67,7 +63,15 @@ public final class MarkdownList extends Element {
         return builder;
     }
 
+
+    public enum Kind {
+        ORDERED,
+        UNORDERED
+    }
+
+
     public record TaskItem(InlineElement content, boolean completed) implements ListItem {
+
         public TaskItem {
             if (content == null) {
                 throw new IllegalArgumentException("Содержимое задачи не может быть null");

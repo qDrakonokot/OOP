@@ -9,7 +9,8 @@ public final class Image extends InlineElement {
 
     public Image(String altText, String destination) {
         if (!isSingleLine(destination) || !isSingleLine(altText)) {
-            throw new IllegalArgumentException("Переданы невалидные аргументы в конструктор изображения");
+            throw new IllegalArgumentException(
+                "Переданы невалидные аргументы в конструктор изображения");
         }
 
         this.altText = altText;

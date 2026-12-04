@@ -127,7 +127,8 @@ public final class Text extends InlineElement {
 
         public Code(String code) {
             if (!isSingleLine(code) || code.isEmpty()) {
-                throw new IllegalArgumentException("Код должен быть непустой строкой без переносов.");
+                throw new IllegalArgumentException(
+                    "Код должен быть непустой строкой без переносов.");
             }
 
             this.code = code;
@@ -159,7 +160,7 @@ public final class Text extends InlineElement {
         private String getSpace() {
             if ((code.startsWith("`") || code.endsWith("`"))
                 || (code.startsWith(" ") && code.endsWith(" ")
-                    && !code.replace(" ", "").isEmpty())) {
+                && !code.replace(" ", "").isEmpty())) {
                 return " ";
             }
 
@@ -167,7 +168,7 @@ public final class Text extends InlineElement {
         }
 
         private String getDelimiter() {
-            return "`".repeat( MarkdownBacktick.longestRun(code) + 1);
+            return "`".repeat(MarkdownBacktick.longestRun(code) + 1);
         }
     }
 
