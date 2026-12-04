@@ -2,6 +2,7 @@ package ru.nsu.oop.markdown;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -45,4 +46,38 @@ class CodeBlockTest {
         assertNotEquals(block, new CodeBlock("run();\n"));
     }
 
+    @Test
+    void preservesWhitespaceOnlyLine() {
+        assertEquals("```\n  \t\n```", new CodeBlock("  \t").toMarkdown());
+    }
+
+    @Test
+    void preservesTrailingCarriageReturn() {
+        assertEquals("```\nx\r```", new CodeBlock("x\r").toMarkdown());
+    }
+
+    @Test
+    void rendersLanguageOnOpeningFence() {
+        var block = new CodeBlock("return 0;", "c++");
+
+        assertEquals("```c++\nreturn 0;\n```", block.toMarkdown());
+    }
+
+    @Test
+    void comparesBothCodeAndLanguage() {
+        var first = new CodeBlock("42", "java");
+        var copy = new CodeBlock("42", "java");
+
+        assertEquals(first, copy);
+        assertEquals(first.hashCode(), copy.hashCode());
+        assertNotEquals(first, new CodeBlock("42", "python"));
+        assertEquals(new CodeBlock("42"), new CodeBlock("42", ""));
+    }
+
+    @Test
+    void rejectsLanguageThatBreaksOpeningFence() {
+        assertThrows(IllegalArgumentException.class, () -> new CodeBlock("42", "ja`va"));
+        assertThrows(IllegalArgumentException.class, () -> new CodeBlock("42", "java\nx"));
+        assertThrows(IllegalArgumentException.class, () -> new CodeBlock("42", "java\rx"));
+    }
 }
