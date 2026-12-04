@@ -1,8 +1,9 @@
 package ru.nsu.oop.markdown;
 
+
 import java.util.Objects;
 
-public class Link extends InlineElement {
+public final class Link extends InlineElement {
 
     private final InlineElement label;
     private final String destination;
@@ -18,7 +19,7 @@ public class Link extends InlineElement {
 
     @Override
     public String toMarkdown() {
-        return "[" + label.toMarkdown() + "]" + "(" + renderDestination() + ")";
+        return "[" + label.toMarkdown() + "]" + "(" + MarkdownDestination.render(destination) + ")";
     }
 
     @Override
@@ -36,16 +37,4 @@ public class Link extends InlineElement {
         return Objects.hash(label, destination);
     }
 
-    private String renderDestination() {
-        String res = destination;
-
-        res = res.replace("\\", "\\\\");
-        res = res.replace("<", "\\<");
-        res = res.replace(">", "\\>");
-        if (res.contains("\t") || res.contains(" ") || res.contains(")") || res.contains("(")) {
-            res = "<" + res + ">";
-        }
-
-        return res;
-    }
 }
