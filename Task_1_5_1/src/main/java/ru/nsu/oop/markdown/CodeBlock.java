@@ -14,7 +14,7 @@ public final class CodeBlock extends Element {
     public CodeBlock(String code, String language) {
         if (code == null || language == null
             || language.contains("\n") || language.contains("\r") || language.contains("`")) {
-            throw new IllegalArgumentException("Переданы невалидные параметры в "
+            throw new IllegalArgumentException("Переданы невалидные аргументы в "
                 + "конструктор блока кода.");
         }
 
