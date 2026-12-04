@@ -1,8 +1,10 @@
 package ru.nsu.oop.markdown;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 class TextTest {
 
@@ -17,7 +19,7 @@ class TextTest {
     @Test
     void comparesTextByValue() {
         Text first = new Text("Привет");
-        Text second = new Text(new String("Привет"));
+        Text second = new Text("Привет");
 
         assertEquals(first, second);
         assertEquals(first.hashCode(), second.hashCode());
@@ -67,7 +69,7 @@ class TextTest {
     @Test
     void boldRejectsNullContent() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Text.Bold((InlineElement) null));
+            () -> new Text.Bold((InlineElement) null));
     }
 
     @Test
@@ -110,4 +112,45 @@ class TextTest {
 
         assertEquals("`**важно**`", code.toMarkdown());
     }
+
+    @Test
+    void choosesDelimiterLongerThanAnyBacktickRun() {
+        assertEquals("`abc`", new Text.Code("abc").toMarkdown());
+        assertEquals("``a`b`c``", new Text.Code("a`b`c").toMarkdown());
+        assertEquals("```a``b```", new Text.Code("a``b").toMarkdown());
+    }
+
+    @Test
+    void separatesBoundaryBackticksFromDelimiters() {
+        assertEquals("`` a` ``", new Text.Code("a`").toMarkdown());
+        assertEquals("`` `a ``", new Text.Code("`a").toMarkdown());
+        assertEquals("`` ` ``", new Text.Code("`").toMarkdown());
+    }
+
+    @Test
+    void preservesOriginalSpaces() {
+        assertEquals("`  x  `", new Text.Code(" x ").toMarkdown());
+        assertEquals("`   `", new Text.Code("   ").toMarkdown());
+    }
+
+    @Test
+    void preservesSpacesAtCodeBoundaries() {
+        assertEquals("`  x  `", new Text.Code(" x ").toMarkdown());
+        assertEquals("`x   `", new Text.Code("x   ").toMarkdown());
+        assertEquals("`   `", new Text.Code("   ").toMarkdown());
+        assertEquals("`  \t  `", new Text.Code(" \t ").toMarkdown());
+    }
+
+    @Test
+    void rejectsEmptyCode() {
+        assertThrows(IllegalArgumentException.class, () -> new Text.Code(""));
+    }
+
+    @Test
+    void rejectsLineEndingsInInlineCode() {
+        assertThrows(IllegalArgumentException.class, () -> new Text.Code("a\nb"));
+        assertThrows(IllegalArgumentException.class, () -> new Text.Code("a\rb"));
+        assertThrows(IllegalArgumentException.class, () -> new Text.Code("a\r\nb"));
+    }
+
 }

@@ -1,6 +1,7 @@
 package ru.nsu.oop.markdown;
 
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 public final class Text extends InlineElement {
 
@@ -41,7 +42,7 @@ public final class Text extends InlineElement {
         protected FormattedText(InlineElement content) {
             if (content == null) {
                 throw new IllegalArgumentException("Передан null вместо корректного строчного "
-                    + "элемента");
+                    + "элемента.");
             }
 
             this.content = content;
@@ -121,18 +122,63 @@ public final class Text extends InlineElement {
     }
 
 
-    public static final class Code extends FormattedText {
-        public Code(String value) {
-            this(new Text(value));
-        }
+    public static final class Code extends InlineElement {
 
-        public Code(InlineElement content) {
-            super(content);
+        private static final Pattern BACKTICK_RUN = Pattern.compile("`+");
+
+        private final String code;
+
+        public Code(String code) {
+            if (code == null || code.isEmpty() || code.contains("\n") || code.contains("\r")) {
+                throw new IllegalArgumentException("Код должен быть непустой строкой без переносов.");
+            }
+
+            this.code = code;
         }
 
         @Override
-        protected String marker() {
-            return "`";
+        public String toMarkdown() {
+            String delimiter = getDelimiter();
+            String space = getSpace();
+
+            return delimiter + space + code + space + delimiter;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            Code code1 = (Code) o;
+            return Objects.equals(code, code1.code);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(code);
+        }
+
+
+        private String getSpace() {
+            if ((code.startsWith("`") || code.endsWith("`"))
+                || (code.startsWith(" ") && code.endsWith(" ")
+                    && !code.replace(" ", "").isEmpty())) {
+                return " ";
+            }
+
+            return "";
+        }
+
+        private String getDelimiter() {
+            var matcher = BACKTICK_RUN.matcher(code);
+            int maxLength = 0;
+
+            while (matcher.find()) {
+                int length = matcher.end() - matcher.start();
+                maxLength = Math.max(maxLength, length);
+            }
+
+            return "`".repeat(maxLength + 1);
         }
     }
 
