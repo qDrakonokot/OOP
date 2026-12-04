@@ -1,5 +1,6 @@
 package ru.nsu.oop.markdown;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
@@ -14,15 +15,18 @@ public final class MarkdownList extends Element {
         UNORDERED
     }
 
-    public MarkdownList(Kind kind, List<? extends InlineElement> elements) {
+    public MarkdownList(Kind kind, List<? extends ListItem> elements) {
         if (kind == null || elements == null) {
             throw new IllegalArgumentException("Переданы невалидные аргументы в конструктор списка");
         }
+        for (ListItem item : elements) {
+            if (item == null) {
+                throw new IllegalArgumentException("Пункт списка не может быть null");
+            }
+        }
 
         this.kind = kind;
-        this.elements = elements.stream()
-            .<ListItem>map(PlainItem::new)
-            .toList();
+        this.elements = List.copyOf(elements);
     }
 
     @Override
@@ -57,25 +61,14 @@ public final class MarkdownList extends Element {
         return Objects.hash(kind, elements);
     }
 
-    private interface ListItem {
-        String toMarkdown();
+    public Builder toBuilder() {
+        Builder builder = new Builder(kind);
+        builder.elements.addAll(elements);
+        return builder;
     }
 
-    private record PlainItem(InlineElement content) implements ListItem {
-        private PlainItem {
-            if (content == null) {
-                throw new IllegalArgumentException("Содержимое пункта не может быть null");
-            }
-        }
-
-        @Override
-        public String toMarkdown() {
-            return content.toMarkdown();
-        }
-    }
-
-    private record TaskItem(InlineElement content, boolean completed) implements ListItem {
-        private TaskItem {
+    public record TaskItem(InlineElement content, boolean completed) implements ListItem {
+        public TaskItem {
             if (content == null) {
                 throw new IllegalArgumentException("Содержимое задачи не может быть null");
             }
@@ -85,5 +78,43 @@ public final class MarkdownList extends Element {
         public String toMarkdown() {
             return (completed ? "[x] " : "[ ] ") + content.toMarkdown();
         }
+    }
+
+
+    public static final class Builder {
+
+        private final Kind kind;
+        private final List<ListItem> elements = new ArrayList<>();
+
+        public Builder(Kind kind) {
+            if (kind == null) {
+                throw new IllegalArgumentException("Невалидный тип спика");
+            }
+
+            this.kind = kind;
+        }
+
+        public Builder add(ListItem content) {
+            if (content == null) {
+                throw new IllegalArgumentException("Невалидный элемент в билдере списка");
+            }
+
+            elements.add(content);
+            return this;
+        }
+
+        public Builder removeAt(int index) {
+            if (index < 0 || index >= elements.size()) {
+                throw new IllegalArgumentException("Индекс выходит за рамки билдера списка");
+            }
+
+            elements.remove(index);
+            return this;
+        }
+
+        public MarkdownList build() {
+            return new MarkdownList(kind, elements);
+        }
+
     }
 }
