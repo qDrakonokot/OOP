@@ -18,7 +18,7 @@ public class Link extends InlineElement {
 
     @Override
     public String toMarkdown() {
-        return "[" + label.toMarkdown() + "]" + "(" + destination + ")";
+        return "[" + label.toMarkdown() + "]" + "(" + renderDestination() + ")";
     }
 
     @Override
@@ -34,5 +34,17 @@ public class Link extends InlineElement {
     @Override
     public int hashCode() {
         return Objects.hash(label, destination);
+    }
+
+    private String renderDestination() {
+        String res = destination;
+
+        res = res.replace("<", "\\<");
+        res = res.replace(">", "\\>");
+        if (res.contains(" ") || res.contains(")") || res.contains("(")) {
+            res = "<" + res + ">";
+        }
+
+        return res;
     }
 }

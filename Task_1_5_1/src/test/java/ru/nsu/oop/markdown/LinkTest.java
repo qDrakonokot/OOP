@@ -36,4 +36,17 @@ class LinkTest {
         assertThrows(IllegalArgumentException.class, () -> new Link(label, "one\n.md"));
     }
 
+    @Test
+    void preservesClosingParenthesisInDestination() {
+        var link = new Link(new Text("Глава"), "docs/a).md");
+
+        assertEquals("[Глава](<docs/a).md>)", link.toMarkdown());
+    }
+
+    @Test
+    void preservesSpaceInDestination() {
+        var link = new Link(new Text("План"), "docs/my plan.md");
+
+        assertEquals("[План](<docs/my plan.md>)", link.toMarkdown());
+    }
 }
