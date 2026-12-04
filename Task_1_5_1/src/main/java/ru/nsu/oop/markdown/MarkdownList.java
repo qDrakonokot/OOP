@@ -2,11 +2,12 @@ package ru.nsu.oop.markdown;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.StringJoiner;
 
 public final class MarkdownList extends Element {
 
     private final Kind kind;
-    private final List<? extends InlineElement> elements;
+    private final List<ListItem> elements;
 
     public enum Kind {
         ORDERED,
@@ -19,34 +20,27 @@ public final class MarkdownList extends Element {
         }
 
         this.kind = kind;
-        this.elements = List.copyOf(elements);
+        this.elements = elements.stream()
+            .<ListItem>map(PlainItem::new)
+            .toList();
     }
 
     @Override
     public String toMarkdown() {
-        StringBuilder res = new StringBuilder(elements.size());
+        StringJoiner res = new StringJoiner("\n");
 
-        if (kind == Kind.ORDERED) {
-            buildOrdered(res);
-        } else if (kind == Kind.UNORDERED) {
-            buildUnordered(res);
+        for (int i = 0; i < elements.size(); ++i) {
+            res.add(marker(i) + elements.get(i).toMarkdown());
         }
 
         return res.toString();
     }
 
-    private void buildUnordered(StringBuilder res) {
-        for (int i = 0; i < elements.size() - 1; ++i) {
-            res.append("- ").append(elements.get(i).toMarkdown()).append("\n");
-        }
-        res.append("- ").append(elements.get(elements.size() - 1).toMarkdown());
-    }
-
-    private void buildOrdered(StringBuilder res) {
-        for (int i = 0; i < elements.size() - 1; ++i) {
-            res.append(i+1).append(". ").append(elements.get(i).toMarkdown()).append("\n");
-        }
-        res.append(elements.size()).append(". ").append(elements.get(elements.size() - 1).toMarkdown());
+    private String marker(int index) {
+        return switch (kind) {
+            case ORDERED -> (index + 1) + ". ";
+            case UNORDERED -> "- ";
+        };
     }
 
     @Override
@@ -61,5 +55,35 @@ public final class MarkdownList extends Element {
     @Override
     public int hashCode() {
         return Objects.hash(kind, elements);
+    }
+
+    private interface ListItem {
+        String toMarkdown();
+    }
+
+    private record PlainItem(InlineElement content) implements ListItem {
+        private PlainItem {
+            if (content == null) {
+                throw new IllegalArgumentException("Содержимое пункта не может быть null");
+            }
+        }
+
+        @Override
+        public String toMarkdown() {
+            return content.toMarkdown();
+        }
+    }
+
+    private record TaskItem(InlineElement content, boolean completed) implements ListItem {
+        private TaskItem {
+            if (content == null) {
+                throw new IllegalArgumentException("Содержимое задачи не может быть null");
+            }
+        }
+
+        @Override
+        public String toMarkdown() {
+            return (completed ? "[x] " : "[ ] ") + content.toMarkdown();
+        }
     }
 }
