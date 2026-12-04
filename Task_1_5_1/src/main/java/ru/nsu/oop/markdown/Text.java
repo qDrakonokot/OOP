@@ -8,7 +8,7 @@ public final class Text extends InlineElement {
     private final String value;
 
     public Text(String value) {
-        if (value == null) {
+        if (!isSingleLine(value)) {
             throw new IllegalArgumentException("Передан null, вместо валидного текста.");
         }
 
@@ -129,7 +129,7 @@ public final class Text extends InlineElement {
         private final String code;
 
         public Code(String code) {
-            if (code == null || code.isEmpty() || code.contains("\n") || code.contains("\r")) {
+            if (!isSingleLine(code) || code.isEmpty()) {
                 throw new IllegalArgumentException("Код должен быть непустой строкой без переносов.");
             }
 

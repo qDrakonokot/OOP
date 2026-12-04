@@ -153,4 +153,16 @@ class TextTest {
         assertThrows(IllegalArgumentException.class, () -> new Text.Code("a\r\nb"));
     }
 
+    @Test
+    void rejectsMarkdownLineEndings() {
+        assertThrows(IllegalArgumentException.class, () -> new Text("а\nб"));
+        assertThrows(IllegalArgumentException.class, () -> new Text("а\rб"));
+        assertThrows(IllegalArgumentException.class, () -> new Text("а\r\nб"));
+    }
+
+    @Test
+    void preservesValidSingleLineText() {
+        assertEquals("", new Text("").toMarkdown());
+        assertEquals("а\tб", new Text("а\tб").toMarkdown());
+    }
 }
