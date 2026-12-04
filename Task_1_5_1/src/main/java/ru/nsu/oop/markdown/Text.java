@@ -1,7 +1,6 @@
 package ru.nsu.oop.markdown;
 
 import java.util.Objects;
-import java.util.regex.Pattern;
 
 public final class Text extends InlineElement {
 
@@ -124,8 +123,6 @@ public final class Text extends InlineElement {
 
     public static final class Code extends InlineElement {
 
-        private static final Pattern BACKTICK_RUN = Pattern.compile("`+");
-
         private final String code;
 
         public Code(String code) {
@@ -170,15 +167,7 @@ public final class Text extends InlineElement {
         }
 
         private String getDelimiter() {
-            var matcher = BACKTICK_RUN.matcher(code);
-            int maxLength = 0;
-
-            while (matcher.find()) {
-                int length = matcher.end() - matcher.start();
-                maxLength = Math.max(maxLength, length);
-            }
-
-            return "`".repeat(maxLength + 1);
+            return "`".repeat( MarkdownBacktick.longestRun(code) + 1);
         }
     }
 
