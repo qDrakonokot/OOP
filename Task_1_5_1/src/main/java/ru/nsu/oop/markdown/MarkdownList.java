@@ -5,11 +5,22 @@ import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
 
+/**
+ * Нумерованный или маркированный список. Хранит снимок последовательности пунктов.
+ * Пустой список сериализуется в пустую строку.
+ */
 public final class MarkdownList extends Element {
 
     private final Kind kind;
     private final List<ListItem> elements;
 
+    /**
+     * Создаёт список, сохраняя порядок пунктов.
+     *
+     * @param kind вид списка
+     * @param elements пункты списка
+     * @throws IllegalArgumentException если вид, коллекция или один из пунктов равны {@code null}
+     */
     public MarkdownList(Kind kind, List<? extends ListItem> elements) {
         if (kind == null || elements == null) {
             throw new IllegalArgumentException(
@@ -57,21 +68,39 @@ public final class MarkdownList extends Element {
         return Objects.hash(kind, elements);
     }
 
+    /**
+     * Копирует вид и пункты в новый строитель.
+     *
+     * @return строитель для независимого редактирования
+     */
     public Builder toBuilder() {
         Builder builder = new Builder(kind);
         builder.elements.addAll(elements);
         return builder;
     }
 
-
+    /**
+     * Способ формирования маркеров списка.
+     */
     public enum Kind {
         ORDERED,
         UNORDERED
     }
 
-
+    /**
+     * Пункт с отметкой выполнения. Номер или дефис добавляет список.
+     *
+     * @param content строчное описание задачи
+     * @param completed признак выполнения задачи
+     */
     public record TaskItem(InlineElement content, boolean completed) implements ListItem {
-
+        /**
+         * Создаёт задачу.
+         *
+         * @param content описание задачи
+         * @param completed признак выполнения
+         * @throws IllegalArgumentException если описание отсутствует
+         */
         public TaskItem {
             if (content == null) {
                 throw new IllegalArgumentException("Содержимое задачи не может быть null");
@@ -84,12 +113,21 @@ public final class MarkdownList extends Element {
         }
     }
 
-
+    /**
+     * Накапливает и удаляет пункты. Каждый вызов {@link #build()} фиксирует
+     * текущую последовательность в отдельном списке.
+     */
     public static final class Builder {
 
         private final Kind kind;
         private final List<ListItem> elements;
 
+        /**
+         * Создаёт пустой строитель.
+         *
+         * @param kind вид создаваемого списка
+         * @throws IllegalArgumentException если вид списка отсутствует
+         */
         public Builder(Kind kind) {
             if (kind == null) {
                 throw new IllegalArgumentException("Невалидный тип списка");
@@ -99,6 +137,13 @@ public final class MarkdownList extends Element {
             this.elements = new ArrayList<>();
         }
 
+        /**
+         * Добавляет пункт в конец.
+         *
+         * @param content пункт списка
+         * @return этот строитель
+         * @throws IllegalArgumentException если пункт отсутствует
+         */
         public Builder add(ListItem content) {
             if (content == null) {
                 throw new IllegalArgumentException("Невалидный элемент в билдере списка");
@@ -108,6 +153,13 @@ public final class MarkdownList extends Element {
             return this;
         }
 
+        /**
+         * Удаляет пункт по позиции.
+         *
+         * @param index индекс с нуля
+         * @return этот строитель
+         * @throws IllegalArgumentException если индекс вне списка
+         */
         public Builder removeAt(int index) {
             if (index < 0 || index >= elements.size()) {
                 throw new IllegalArgumentException("Индекс выходит за рамки билдера списка");
@@ -117,6 +169,11 @@ public final class MarkdownList extends Element {
             return this;
         }
 
+        /**
+         * Фиксирует текущий порядок пунктов.
+         *
+         * @return готовый список
+         */
         public MarkdownList build() {
             return new MarkdownList(kind, elements);
         }

@@ -6,6 +6,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
 
+/**
+ * Прямоугольная таблица Markdown. Первая строка служит заголовком. Выравнивание
+ * столбцов задаётся строкой-разделителем. При сравнении учитываются строки и выравнивания.
+ */
 public final class Table extends Element {
 
     private final List<List<InlineElement>> rows;
@@ -57,6 +61,11 @@ public final class Table extends Element {
         return joiner.toString();
     }
 
+    /**
+     * Копирует строки и выравнивания в новый строитель без ограничения числа строк.
+     *
+     * @return строитель для независимого редактирования
+     */
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.rows.addAll(rows);
@@ -79,7 +88,9 @@ public final class Table extends Element {
         return Objects.hash(rows, alignments);
     }
 
-
+    /**
+     * Выравнивание содержимого столбца.
+     */
     public enum Alignment {
         DEFAULT("---"),
         LEFT(":---"),
@@ -97,7 +108,10 @@ public final class Table extends Element {
         }
     }
 
-
+    /**
+     * Собирает строки таблицы и настройки столбцов. Первая принятая строка определяет
+     * ширину. Построенная таблица сохраняет снимок состояния строителя.
+     */
     public static final class Builder {
 
         private static final int NO_ROW_LIMIT = -1;
@@ -106,12 +120,25 @@ public final class Table extends Element {
         private List<Alignment> alignments;
         private int rowLimit;
 
+        /**
+         * Создаёт пустой строитель без ограничения числа строк.
+         */
         public Builder() {
             this.rows = new ArrayList<>();
             this.alignments = new ArrayList<>();
             this.rowLimit = NO_ROW_LIMIT;
         }
 
+        /**
+         * Добавляет строку. Числа и строки преобразуются в {@link Text}, готовые
+         * строчные элементы сохраняют оформление.
+         *
+         * @param row непустая последовательность ячеек
+         * @return этот строитель
+         * @throws IllegalArgumentException если строка отсутствует, пуста, имеет неверную ширину
+         *         или содержит недопустимое значение
+         * @throws IllegalStateException если достигнут лимит строк
+         */
         public Builder addRow(List<?> row) {
             if (row == null || row.isEmpty()) {
                 throw new IllegalArgumentException("Передан невалидный список билдеру таблицы");
@@ -134,6 +161,13 @@ public final class Table extends Element {
             return this;
         }
 
+        /**
+         * Удаляет строку. При удалении заголовка следующая строка занимает его место.
+         *
+         * @param index индекс строки с нуля, включая заголовок
+         * @return этот строитель
+         * @throws IllegalArgumentException если индекс вне таблицы
+         */
         public Builder removeRow(int index) {
             if (index < 0 || index >= rows.size()) {
                 throw new IllegalArgumentException(
@@ -145,6 +179,13 @@ public final class Table extends Element {
             return this;
         }
 
+        /**
+         * Задаёт выравнивания в порядке следования столбцов. Допускает вызов до первой строки.
+         *
+         * @param alignments непустой список выравниваний без {@code null}
+         * @return этот строитель
+         * @throws IllegalArgumentException если список отсутствует, пуст или его размер отличается от ширины таблицы
+         */
         public Builder withAlignments(List<Alignment> alignments) {
             if (alignments == null || alignments.isEmpty()) {
                 throw new IllegalArgumentException("Невалидный список выравниваний");
@@ -159,6 +200,13 @@ public final class Table extends Element {
             return this;
         }
 
+        /**
+         * Ограничивает число строк, включая заголовок. Строка-разделитель в лимит не входит.
+         *
+         * @param limit положительный предел числа строк
+         * @return этот строитель
+         * @throws IllegalArgumentException если предел неположителен или меньше числа уже добавленных строк
+         */
         public Builder withRowLimit(int limit) {
             if (limit <= 0 || limit < rows.size()) {
                 throw new IllegalArgumentException("Некорректный лимит на строки таблицы");
@@ -168,6 +216,12 @@ public final class Table extends Element {
             return this;
         }
 
+        /**
+         * Создаёт таблицу с текущими строками и выравниваниями.
+         *
+         * @return готовая таблица
+         * @throws IllegalStateException если заголовок ещё не добавлен
+         */
         public Table build() {
             if (rows.isEmpty()) {
                 throw new IllegalStateException("Невозможно построить пустую таблицу");

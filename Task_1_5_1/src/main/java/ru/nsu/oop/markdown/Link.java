@@ -1,13 +1,22 @@
 package ru.nsu.oop.markdown;
 
-
 import java.util.Objects;
 
+/**
+ * Строчная ссылка с форматируемой подписью и адресом назначения.
+ */
 public final class Link extends InlineElement {
 
     private final InlineElement label;
     private final String destination;
 
+    /**
+     * Создаёт элемент с указанным содержимым.
+     *
+     * @param label подпись ссылки
+     * @param destination однострочный адрес, в том числе относительный
+     * @throws IllegalArgumentException если подпись или адрес отсутствуют либо адрес содержит перенос
+     */
     public Link(InlineElement label, String destination) {
         if (!isSingleLine(destination) || label == null) {
             throw new IllegalArgumentException("Некорректные аргументы в конструкторе ссылки.");

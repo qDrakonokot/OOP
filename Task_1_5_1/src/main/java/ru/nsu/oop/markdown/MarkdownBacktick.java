@@ -2,6 +2,9 @@ package ru.nsu.oop.markdown;
 
 import java.util.regex.Pattern;
 
+/**
+ * Находит серии обратных кавычек для выбора ограничителей кода.
+ */
 final class MarkdownBacktick {
 
     private static final Pattern BACKTICK_RUN = Pattern.compile("`+");
@@ -10,6 +13,12 @@ final class MarkdownBacktick {
 
     }
 
+    /**
+     * Находит серии обратных кавычек для выбора ограничителей кода.
+     *
+     * @param text исходный текст
+     * @return длина максимальной непрерывной серии обратных кавычек или ноль, если их нет
+     */
     static int longestRun(String text) {
         var matcher = BACKTICK_RUN.matcher(text);
         int maxLength = 0;

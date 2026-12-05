@@ -2,11 +2,21 @@ package ru.nsu.oop.markdown;
 
 import java.util.Objects;
 
+/**
+ * Строчное изображение с альтернативным текстом и адресом ресурса.
+ */
 public final class Image extends InlineElement {
 
     private final String altText;
     private final String destination;
 
+    /**
+     * Создаёт элемент с указанным содержимым.
+     *
+     * @param altText однострочное описание, допускается пустая строка
+     * @param destination однострочный адрес изображения
+     * @throws IllegalArgumentException если аргумент равен {@code null} или содержит перенос
+     */
     public Image(String altText, String destination) {
         if (!isSingleLine(destination) || !isSingleLine(altText)) {
             throw new IllegalArgumentException(

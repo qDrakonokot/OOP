@@ -2,10 +2,19 @@ package ru.nsu.oop.markdown;
 
 import java.util.Objects;
 
+/**
+ * Однострочный текст. При сериализации экранирует обратную косую черту и квадратные скобки.
+ */
 public final class Text extends InlineElement {
 
     private final String value;
 
+    /**
+     * Создаёт текстовый фрагмент.
+     *
+     * @param value содержимое, допускается пустая строка
+     * @throws IllegalArgumentException если строка равна {@code null} или содержит перенос
+     */
     public Text(String value) {
         if (!isSingleLine(value)) {
             throw new IllegalArgumentException("Текст должен быть строкой без переносов.");
@@ -33,13 +42,27 @@ public final class Text extends InlineElement {
         return Objects.hashCode(value);
     }
 
-
+    /**
+     * Применяет жирное выделение к вложенному строчному элементу.
+     */
     public static final class Bold extends FormattedText {
 
+        /**
+         * Создаёт оформление для текста.
+         *
+         * @param value однострочный текст
+         * @throws IllegalArgumentException если текст равен {@code null} или содержит перенос
+         */
         public Bold(String value) {
             this(new Text(value));
         }
 
+        /**
+         * Создаёт оформление для готового элемента.
+         *
+         * @param content оформляемый элемент
+         * @throws IllegalArgumentException если элемент равен {@code null}
+         */
         public Bold(InlineElement content) {
             super(content);
         }
@@ -50,13 +73,27 @@ public final class Text extends InlineElement {
         }
     }
 
-
+    /**
+     * Применяет курсив к вложенному строчному элементу.
+     */
     public static final class Italic extends FormattedText {
 
+        /**
+         * Создаёт оформление для текста.
+         *
+         * @param value однострочный текст
+         * @throws IllegalArgumentException если текст равен {@code null} или содержит перенос
+         */
         public Italic(String value) {
             this(new Text(value));
         }
 
+        /**
+         * Создаёт оформление для готового элемента.
+         *
+         * @param content оформляемый элемент
+         * @throws IllegalArgumentException если элемент равен {@code null}
+         */
         public Italic(InlineElement content) {
             super(content);
         }
@@ -67,13 +104,27 @@ public final class Text extends InlineElement {
         }
     }
 
-
+    /**
+     * Применяет зачёркивание к вложенному строчному элементу.
+     */
     public static final class Strikethrough extends FormattedText {
 
+        /**
+         * Создаёт оформление для текста.
+         *
+         * @param value однострочный текст
+         * @throws IllegalArgumentException если текст равен {@code null} или содержит перенос
+         */
         public Strikethrough(String value) {
             this(new Text(value));
         }
 
+        /**
+         * Создаёт оформление для готового элемента.
+         *
+         * @param content оформляемый элемент
+         * @throws IllegalArgumentException если элемент равен {@code null}
+         */
         public Strikethrough(InlineElement content) {
             super(content);
         }
@@ -84,7 +135,10 @@ public final class Text extends InlineElement {
         }
     }
 
-
+    /**
+     * Базовая обёртка для строчного оформления. Окружает сериализованное содержимое
+     * одинаковыми открывающим и закрывающим маркерами.
+     */
     private abstract static class FormattedText extends InlineElement {
 
         private final InlineElement content;
@@ -98,6 +152,11 @@ public final class Text extends InlineElement {
             this.content = content;
         }
 
+        /**
+         * Возвращает маркер данного вида оформления.
+         *
+         * @return строка для обрамления содержимого
+         */
         protected abstract String marker();
 
         @Override
@@ -120,11 +179,20 @@ public final class Text extends InlineElement {
         }
     }
 
-
+    /**
+     * Однострочный фрагмент исходного кода. Выбирает длину ограничителя с учётом
+     * обратных кавычек внутри фрагмента и сохраняет значимые пробелы по краям.
+     */
     public static final class Code extends InlineElement {
 
         private final String code;
 
+        /**
+         * Создаёт строчный код.
+         *
+         * @param code исходный текст
+         * @throws IllegalArgumentException если текст отсутствует, пуст или содержит CR либо LF
+         */
         public Code(String code) {
             if (!isSingleLine(code) || code.isEmpty()) {
                 throw new IllegalArgumentException(

@@ -2,10 +2,20 @@ package ru.nsu.oop.markdown;
 
 import java.util.Objects;
 
+/**
+ * Цитата, оборачивающая произвольный элемент. Каждая строка вложенного Markdown,
+ * включая пустые строки, получает маркер цитаты. Переносы приводятся к LF.
+ */
 public final class Quote extends Element {
 
     private final Element content;
 
+    /**
+     * Создаёт элемент с указанным содержимым.
+     *
+     * @param content цитируемый элемент
+     * @throws IllegalArgumentException если содержимое равно {@code null}
+     */
     public Quote(Element content) {
         if (content == null) {
             throw new IllegalArgumentException("Передан невалидный аргумент в конструктор цитаты.");

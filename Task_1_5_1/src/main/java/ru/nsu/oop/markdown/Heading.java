@@ -2,6 +2,9 @@ package ru.nsu.oop.markdown;
 
 import java.util.Objects;
 
+/**
+ * Заголовок Markdown заданного уровня.
+ */
 public final class Heading extends Element {
 
     private static final int MIN_HEADING = 1;
@@ -9,6 +12,13 @@ public final class Heading extends Element {
     private final int headingLevel;
     private final InlineElement content;
 
+    /**
+     * Создаёт элемент с указанным содержимым.
+     *
+     * @param headingLevel уровень от 1 до 6 включительно
+     * @param content строчное содержимое
+     * @throws IllegalArgumentException если уровень вне диапазона или содержимое отсутствует
+     */
     public Heading(int headingLevel, InlineElement content) {
         if (headingLevel < MIN_HEADING || headingLevel > MAX_HEADING || content == null) {
             throw new IllegalArgumentException(
