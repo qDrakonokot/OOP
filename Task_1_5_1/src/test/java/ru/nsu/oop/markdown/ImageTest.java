@@ -1,6 +1,8 @@
 package ru.nsu.oop.markdown;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -34,5 +36,35 @@ class ImageTest {
         var link = new Link(new Text.Bold("См. ] справа"), "help.md");
 
         assertEquals("[**См. \\] справа**](help.md)", link.toMarkdown());
+    }
+
+    @Test
+    void comparesImagesByAltTextAndDestination() {
+        var image = new Image("Логотип", "logo.png");
+        var copy = new Image("Логотип", "logo.png");
+
+        assertEquals(image, copy);
+        assertEquals(image.hashCode(), copy.hashCode());
+
+        assertNotEquals(image, new Image("Герб", "logo.png"));
+        assertNotEquals(image, new Image("Логотип", "other.png"));
+        assertNotEquals(image, new Text("Логотип"));
+        assertNotEquals(image, null);
+    }
+
+    @Test
+    void rejectsInvalidImageDestination() {
+        assertThrows(IllegalArgumentException.class,
+            () -> new Image("Логотип", null));
+        assertThrows(IllegalArgumentException.class,
+            () -> new Image("Логотип", "images/\nlogo.png"));
+    }
+
+    @Test
+    void rejectsInvalidImageDescription() {
+        assertThrows(IllegalArgumentException.class,
+            () -> new Image(null, "logo.png"));
+        assertThrows(IllegalArgumentException.class,
+            () -> new Image("Первая\rВторая", "logo.png"));
     }
 }

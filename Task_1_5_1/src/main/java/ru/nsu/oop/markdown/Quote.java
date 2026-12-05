@@ -19,6 +19,15 @@ public final class Quote extends Element {
         return "> " + renderMultiline(content.toMarkdown());
     }
 
+    private String renderMultiline(String text) {
+        String res = text.replace("\r\n", "\n");
+
+        res = res.replace("\r", "\n");
+        res = res.replace("\n", "\n> ");
+
+        return res;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {
@@ -33,12 +42,4 @@ public final class Quote extends Element {
         return Objects.hashCode(content);
     }
 
-    private String renderMultiline(String text) {
-        String res = text.replace("\r\n", "\n");
-
-        res = res.replace("\r", "\n");
-        res = res.replace("\n", "\n> ");
-
-        return res;
-    }
 }

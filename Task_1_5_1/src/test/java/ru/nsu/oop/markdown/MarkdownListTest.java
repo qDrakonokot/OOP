@@ -1,6 +1,7 @@
 package ru.nsu.oop.markdown;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
@@ -111,5 +112,79 @@ class MarkdownListTest {
 
         assertEquals("- Прочитать\n- [x] **Сдать**", original.toMarkdown());
         assertEquals("- [x] **Сдать**\n- [ ] Проверить", updated.toMarkdown());
+    }
+
+    @Test
+    void constructorAndBuilderProduceEqualLists() {
+        var fromConstructor = new MarkdownList(
+            MarkdownList.Kind.ORDERED,
+            List.of(new Text("A"), new Text.Bold("B"))
+        );
+
+        var fromBuilder = new MarkdownList.Builder(MarkdownList.Kind.ORDERED)
+            .add(new Text("A"))
+            .add(new Text.Bold("B"))
+            .build();
+
+        assertEquals(fromConstructor, fromBuilder);
+        assertEquals(fromConstructor.hashCode(), fromBuilder.hashCode());
+    }
+
+    @Test
+    void listEqualityIncludesKindOrderAndContent() {
+        var items = List.of(new Text("A"), new Text("B"));
+        var original = new MarkdownList(MarkdownList.Kind.ORDERED, items);
+
+        var otherKind = new MarkdownList(MarkdownList.Kind.UNORDERED, items);
+        var reordered = new MarkdownList(
+            MarkdownList.Kind.ORDERED, List.of(new Text("B"), new Text("A")));
+        var otherContent = new MarkdownList(
+            MarkdownList.Kind.ORDERED, List.of(new Text("A"), new Text("C")));
+
+        assertNotEquals(original, otherKind);
+        assertNotEquals(original, reordered);
+        assertNotEquals(original, otherContent);
+        assertNotEquals(original, new Text("A"));
+        assertNotEquals(original, null);
+    }
+
+    @Test
+    void rejectsMissingListKindOrCollection() {
+        assertThrows(IllegalArgumentException.class,
+            () -> new MarkdownList(null, List.of()));
+        assertThrows(IllegalArgumentException.class,
+            () -> new MarkdownList(MarkdownList.Kind.ORDERED, null));
+    }
+
+    @Test
+    void rejectsNullItemInsideCollection() {
+        var items = new ArrayList<ListItem>();
+        items.add(new Text("Допустимый пункт"));
+        items.add(null);
+
+        assertThrows(IllegalArgumentException.class,
+            () -> new MarkdownList(MarkdownList.Kind.ORDERED, items));
+    }
+
+    // MarkdownListTest
+
+    @Test
+    void builderRejectsMissingKind() {
+        assertThrows(IllegalArgumentException.class,
+            () -> new MarkdownList.Builder(null));
+    }
+
+    @Test
+    void rejectedEditPreservesListAndBuilderRemainsUsable() {
+        var builder = new MarkdownList.Builder(MarkdownList.Kind.UNORDERED)
+            .add(new Text("Первый"));
+
+        assertThrows(IllegalArgumentException.class, () -> builder.add(null));
+        assertThrows(IllegalArgumentException.class, () -> builder.removeAt(-1));
+        assertThrows(IllegalArgumentException.class, () -> builder.removeAt(1));
+
+        var result = builder.add(new Text("Второй")).build();
+
+        assertEquals("- Первый\n- Второй", result.toMarkdown());
     }
 }

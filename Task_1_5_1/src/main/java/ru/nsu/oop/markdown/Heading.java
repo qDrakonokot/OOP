@@ -4,11 +4,13 @@ import java.util.Objects;
 
 public final class Heading extends Element {
 
+    private static final int MIN_HEADING = 1;
+    private static final int MAX_HEADING = 6;
     private final int headingLevel;
     private final InlineElement content;
 
     public Heading(int headingLevel, InlineElement content) {
-        if (headingLevel < 1 || headingLevel > 6 || content == null) {
+        if (headingLevel < MIN_HEADING || headingLevel > MAX_HEADING || content == null) {
             throw new IllegalArgumentException(
                 "Переданы невалидные аргументы в конструктор заголовка.");
         }

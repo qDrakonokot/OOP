@@ -165,4 +165,26 @@ class TextTest {
         assertEquals("", new Text("").toMarkdown());
         assertEquals("а\tб", new Text("а\tб").toMarkdown());
     }
+
+    @Test
+    void comparesInlineCodeBySource() {
+        var code = new Text.Code("x + 1");
+        var copy = new Text.Code("x + 1");
+
+        assertEquals(code, copy);
+        assertEquals(code.hashCode(), copy.hashCode());
+        assertNotEquals(code, new Text.Code("x + 2"));
+        assertNotEquals(code, new Text("x + 1"));
+        assertNotEquals(code, null);
+    }
+
+    @Test
+    void strikethroughStringConstructorWrapsPlainText() {
+        var fromString = new Text.Strikethrough("готово");
+        var fromElement = new Text.Strikethrough(new Text("готово"));
+
+        assertEquals("~~готово~~", fromString.toMarkdown());
+        assertEquals(fromString, fromElement);
+        assertEquals(fromString.hashCode(), fromElement.hashCode());
+    }
 }

@@ -2,6 +2,7 @@ package ru.nsu.oop.markdown;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
@@ -191,5 +192,46 @@ class TableTest {
         assertThrows(IllegalArgumentException.class, () -> builder.removeRow(1));
 
         assertEquals(before, builder.build());
+    }
+
+    @Test
+    void tableEqualityIncludesRowsAndEffectiveAlignments() {
+        var table = new Table.Builder()
+            .addRow(List.of("Имя"))
+            .build();
+
+        var explicitDefault = new Table.Builder()
+            .withAlignments(List.of(Table.Alignment.DEFAULT))
+            .addRow(List.of(new Text("Имя")))
+            .build();
+
+        var rightAligned = new Table.Builder()
+            .withAlignments(List.of(Table.Alignment.RIGHT))
+            .addRow(List.of("Имя"))
+            .build();
+
+        var otherHeader = new Table.Builder()
+            .addRow(List.of("Возраст"))
+            .build();
+
+        assertEquals(table, explicitDefault);
+        assertEquals(table.hashCode(), explicitDefault.hashCode());
+        assertNotEquals(table, rightAligned);
+        assertNotEquals(table, otherHeader);
+        assertNotEquals(table, new Text("Имя"));
+        assertNotEquals(table, null);
+    }
+
+    @Test
+    void rejectedAlignmentChangePreservesPreviousSettings() {
+        var builder = new Table.Builder()
+            .addRow(List.of("Номер", "Имя"))
+            .withAlignments(List.of(Table.Alignment.RIGHT, Table.Alignment.LEFT));
+
+        assertThrows(IllegalArgumentException.class,
+            () -> builder.withAlignments(List.of(Table.Alignment.CENTER)));
+
+        assertEquals("| Номер | Имя |\n| ---: | :--- |",
+            builder.build().toMarkdown());
     }
 }

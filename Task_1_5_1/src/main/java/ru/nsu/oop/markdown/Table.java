@@ -18,6 +18,10 @@ public final class Table extends Element {
             : List.copyOf(builder.alignments);
     }
 
+    private static String renderCell(InlineElement cell) {
+        return cell.toMarkdown().replace("|", "\\|");
+    }
+
     @Override
     public String toMarkdown() {
         var header = rows.get(0);
@@ -31,6 +35,26 @@ public final class Table extends Element {
         }
 
         return rowsJoiner.toString();
+    }
+
+    private String renderRow(List<InlineElement> row) {
+        var cellsJoiner = new StringJoiner(" | ", "| ", " |");
+
+        for (InlineElement cell : row) {
+            cellsJoiner.add(renderCell(cell));
+        }
+
+        return cellsJoiner.toString();
+    }
+
+    private String renderSeparatorRow() {
+        StringJoiner joiner = new StringJoiner(" | ", "| ", " |");
+
+        for (Alignment alignment : alignments) {
+            joiner.add(alignment.marker());
+        }
+
+        return joiner.toString();
     }
 
     public Builder toBuilder() {
@@ -53,30 +77,6 @@ public final class Table extends Element {
     @Override
     public int hashCode() {
         return Objects.hash(rows, alignments);
-    }
-
-    private String renderRow(List<InlineElement> row) {
-        var cellsJoiner = new StringJoiner(" | ", "| ", " |");
-
-        for (InlineElement cell : row) {
-            cellsJoiner.add(renderCell(cell));
-        }
-
-        return cellsJoiner.toString();
-    }
-
-    private static String renderCell(InlineElement cell) {
-        return cell.toMarkdown().replace("|", "\\|");
-    }
-
-    private String renderSeparatorRow() {
-        StringJoiner joiner = new StringJoiner(" | ", "| ", " |");
-
-        for (Alignment alignment : alignments) {
-            joiner.add(alignment.marker());
-        }
-
-        return joiner.toString();
     }
 
 
@@ -182,7 +182,8 @@ public final class Table extends Element {
                 case String text -> new Text(text);
                 case Number number -> new Text(number.toString());
                 case null -> throw new IllegalArgumentException("null вместо элемента таблицы");
-                default -> throw new IllegalArgumentException("Неподдерживаемый тип элемента таблицы");
+                default ->
+                    throw new IllegalArgumentException("Неподдерживаемый тип элемента таблицы");
             };
         }
     }
