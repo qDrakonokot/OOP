@@ -13,9 +13,10 @@ public final class Link extends InlineElement {
     /**
      * Создаёт элемент с указанным содержимым.
      *
-     * @param label подпись ссылки
+     * @param label       подпись ссылки
      * @param destination однострочный адрес, в том числе относительный
-     * @throws IllegalArgumentException если подпись или адрес отсутствуют либо адрес содержит перенос
+     * @throws IllegalArgumentException если подпись или адрес отсутствуют либо адрес содержит
+     *                                  перенос
      */
     public Link(InlineElement label, String destination) {
         if (!isSingleLine(destination) || label == null) {

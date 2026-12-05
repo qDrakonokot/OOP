@@ -13,7 +13,7 @@ public final class Image extends InlineElement {
     /**
      * Создаёт элемент с указанным содержимым.
      *
-     * @param altText однострочное описание, допускается пустая строка
+     * @param altText     однострочное описание, допускается пустая строка
      * @param destination однострочный адрес изображения
      * @throws IllegalArgumentException если аргумент равен {@code null} или содержит перенос
      */

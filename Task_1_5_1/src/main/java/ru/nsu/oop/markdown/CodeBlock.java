@@ -3,8 +3,8 @@ package ru.nsu.oop.markdown;
 import java.util.Objects;
 
 /**
- * Блок исходного кода с необязательным указанием языка. Границы блока содержат
- * минимум три обратные кавычки и длиннее любой их серии в исходном коде.
+ * Блок исходного кода с необязательным указанием языка. Границы блока содержат минимум три обратные
+ * кавычки и длиннее любой их серии в исходном коде.
  */
 public final class CodeBlock extends Element {
 
@@ -24,9 +24,10 @@ public final class CodeBlock extends Element {
     /**
      * Создаёт блок с указанием языка.
      *
-     * @param code исходный код
+     * @param code     исходный код
      * @param language язык в открывающей строке блока; пустая строка скрывает обозначение языка
-     * @throws IllegalArgumentException если аргумент равен {@code null} либо язык содержит CR, LF или обратную кавычку
+     * @throws IllegalArgumentException если аргумент равен {@code null} либо язык содержит CR, LF
+     *                                  или обратную кавычку
      */
     public CodeBlock(String code, String language) {
         if (code == null || language == null

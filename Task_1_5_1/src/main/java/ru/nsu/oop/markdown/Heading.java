@@ -16,7 +16,7 @@ public final class Heading extends Element {
      * Создаёт элемент с указанным содержимым.
      *
      * @param headingLevel уровень от 1 до 6 включительно
-     * @param content строчное содержимое
+     * @param content      строчное содержимое
      * @throws IllegalArgumentException если уровень вне диапазона или содержимое отсутствует
      */
     public Heading(int headingLevel, InlineElement content) {

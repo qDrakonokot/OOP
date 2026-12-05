@@ -7,8 +7,8 @@ import java.util.Objects;
 import java.util.StringJoiner;
 
 /**
- * Прямоугольная таблица Markdown. Первая строка служит заголовком. Выравнивание
- * столбцов задаётся строкой-разделителем. При сравнении учитываются строки и выравнивания.
+ * Прямоугольная таблица Markdown. Первая строка служит заголовком. Выравнивание столбцов задаётся
+ * строкой-разделителем. При сравнении учитываются строки и выравнивания.
  */
 public final class Table extends Element {
 
@@ -109,8 +109,8 @@ public final class Table extends Element {
     }
 
     /**
-     * Собирает строки таблицы и настройки столбцов. Первая принятая строка определяет
-     * ширину. Построенная таблица сохраняет снимок состояния строителя.
+     * Собирает строки таблицы и настройки столбцов. Первая принятая строка определяет ширину.
+     * Построенная таблица сохраняет снимок состояния строителя.
      */
     public static final class Builder {
 
@@ -130,14 +130,14 @@ public final class Table extends Element {
         }
 
         /**
-         * Добавляет строку. Числа и строки преобразуются в {@link Text}, готовые
-         * строчные элементы сохраняют оформление.
+         * Добавляет строку. Числа и строки преобразуются в {@link Text}, готовые строчные элементы
+         * сохраняют оформление.
          *
          * @param row непустая последовательность ячеек
          * @return этот строитель
          * @throws IllegalArgumentException если строка отсутствует, пуста, имеет неверную ширину
-         *         или содержит недопустимое значение
-         * @throws IllegalStateException если достигнут лимит строк
+         *                                  или содержит недопустимое значение
+         * @throws IllegalStateException    если достигнут лимит строк
          */
         public Builder addRow(List<?> row) {
             if (row == null || row.isEmpty()) {
@@ -184,7 +184,8 @@ public final class Table extends Element {
          *
          * @param alignments непустой список выравниваний без {@code null}
          * @return этот строитель
-         * @throws IllegalArgumentException если список отсутствует, пуст или его размер отличается от ширины таблицы
+         * @throws IllegalArgumentException если список отсутствует, пуст или его размер отличается
+         *                                  от ширины таблицы
          */
         public Builder withAlignments(List<Alignment> alignments) {
             if (alignments == null || alignments.isEmpty()) {
@@ -205,7 +206,8 @@ public final class Table extends Element {
          *
          * @param limit положительный предел числа строк
          * @return этот строитель
-         * @throws IllegalArgumentException если предел неположителен или меньше числа уже добавленных строк
+         * @throws IllegalArgumentException если предел неположителен или меньше числа уже
+         *                                  добавленных строк
          */
         public Builder withRowLimit(int limit) {
             if (limit <= 0 || limit < rows.size()) {

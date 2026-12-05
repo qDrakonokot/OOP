@@ -6,8 +6,8 @@ import java.util.Objects;
 import java.util.StringJoiner;
 
 /**
- * Нумерованный или маркированный список. Хранит снимок последовательности пунктов.
- * Пустой список сериализуется в пустую строку.
+ * Нумерованный или маркированный список. Хранит снимок последовательности пунктов. Пустой список
+ * сериализуется в пустую строку.
  */
 public final class MarkdownList extends Element {
 
@@ -17,7 +17,7 @@ public final class MarkdownList extends Element {
     /**
      * Создаёт список, сохраняя порядок пунктов.
      *
-     * @param kind вид списка
+     * @param kind     вид списка
      * @param elements пункты списка
      * @throws IllegalArgumentException если вид, коллекция или один из пунктов равны {@code null}
      */
@@ -90,14 +90,15 @@ public final class MarkdownList extends Element {
     /**
      * Пункт с отметкой выполнения. Номер или дефис добавляет список.
      *
-     * @param content строчное описание задачи
+     * @param content   строчное описание задачи
      * @param completed признак выполнения задачи
      */
     public record TaskItem(InlineElement content, boolean completed) implements ListItem {
+
         /**
          * Создаёт задачу.
          *
-         * @param content описание задачи
+         * @param content   описание задачи
          * @param completed признак выполнения
          * @throws IllegalArgumentException если описание отсутствует
          */
@@ -114,8 +115,8 @@ public final class MarkdownList extends Element {
     }
 
     /**
-     * Накапливает и удаляет пункты. Каждый вызов {@link #build()} фиксирует
-     * текущую последовательность в отдельном списке.
+     * Накапливает и удаляет пункты. Каждый вызов {@link #build()} фиксирует текущую
+     * последовательность в отдельном списке.
      */
     public static final class Builder {
 
