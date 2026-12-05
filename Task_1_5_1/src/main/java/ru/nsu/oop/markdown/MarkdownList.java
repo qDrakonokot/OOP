@@ -88,7 +88,7 @@ public final class MarkdownList extends Element {
     public static final class Builder {
 
         private final Kind kind;
-        private final List<ListItem> elements = new ArrayList<>();
+        private final List<ListItem> elements;
 
         public Builder(Kind kind) {
             if (kind == null) {
@@ -96,6 +96,7 @@ public final class MarkdownList extends Element {
             }
 
             this.kind = kind;
+            this.elements = new ArrayList<>();
         }
 
         public Builder add(ListItem content) {
