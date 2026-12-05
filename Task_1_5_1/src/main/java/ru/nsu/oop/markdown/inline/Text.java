@@ -1,6 +1,7 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.inline;
 
 import java.util.Objects;
+import ru.nsu.oop.markdown.utils.MarkdownBacktick;
 
 /**
  * Однострочный текст. При сериализации экранирует обратную косую черту и квадратные скобки.

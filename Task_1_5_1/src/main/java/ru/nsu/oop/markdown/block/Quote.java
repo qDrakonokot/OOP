@@ -1,6 +1,7 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.block;
 
 import java.util.Objects;
+import ru.nsu.oop.markdown.Element;
 
 /**
  * Цитата, оборачивающая произвольный элемент. Каждая строка вложенного Markdown, включая пустые

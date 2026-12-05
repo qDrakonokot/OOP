@@ -1,4 +1,4 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.inline;
 
 /**
  * Экранирует обратную косую черту и квадратные скобки в пользовательском тексте.

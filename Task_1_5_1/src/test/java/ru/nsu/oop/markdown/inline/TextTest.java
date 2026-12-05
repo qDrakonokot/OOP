@@ -1,10 +1,11 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.inline;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
+import ru.nsu.oop.markdown.Element;
 
 class TextTest {
 

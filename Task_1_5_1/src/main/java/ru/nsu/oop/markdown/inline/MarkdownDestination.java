@@ -1,4 +1,4 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.inline;
 
 /**
  * Подготавливает адрес для сериализации ссылки или изображения.

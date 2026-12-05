@@ -1,4 +1,7 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.inline;
+
+import ru.nsu.oop.markdown.Element;
+import ru.nsu.oop.markdown.ListItem;
 
 /**
  * Строчный фрагмент Markdown. Его можно использовать в заголовке, подписи ссылки, ячейке таблицы

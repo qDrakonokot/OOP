@@ -1,4 +1,4 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.inline;
 
 import java.util.Objects;
 

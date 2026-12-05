@@ -1,4 +1,4 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.block;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;

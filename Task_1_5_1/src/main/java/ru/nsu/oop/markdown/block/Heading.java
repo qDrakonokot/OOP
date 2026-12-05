@@ -1,6 +1,8 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.block;
 
 import java.util.Objects;
+import ru.nsu.oop.markdown.Element;
+import ru.nsu.oop.markdown.inline.InlineElement;
 
 /**
  * Заголовок Markdown заданного уровня.

@@ -1,4 +1,4 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.block;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -7,7 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import ru.nsu.oop.markdown.MarkdownList.TaskItem;
+import ru.nsu.oop.markdown.ListItem;
+import ru.nsu.oop.markdown.block.MarkdownList.TaskItem;
+import ru.nsu.oop.markdown.inline.InlineElement;
+import ru.nsu.oop.markdown.inline.Text;
 
 class MarkdownListTest {
 

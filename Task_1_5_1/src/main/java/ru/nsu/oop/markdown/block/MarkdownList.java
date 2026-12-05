@@ -1,9 +1,12 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.block;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import ru.nsu.oop.markdown.Element;
+import ru.nsu.oop.markdown.ListItem;
+import ru.nsu.oop.markdown.inline.InlineElement;
 
 /**
  * Нумерованный или маркированный список. Хранит снимок последовательности пунктов. Пустой список
@@ -83,7 +86,13 @@ public final class MarkdownList extends Element {
      * Способ формирования маркеров списка.
      */
     public enum Kind {
+        /**
+         * Нумерация с единицы в порядке следования пунктов.
+         */
         ORDERED,
+        /**
+         * Маркировка каждого пункта дефисом.
+         */
         UNORDERED
     }
 

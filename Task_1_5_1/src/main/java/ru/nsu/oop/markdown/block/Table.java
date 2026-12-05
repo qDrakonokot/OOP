@@ -1,10 +1,13 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.block;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import ru.nsu.oop.markdown.Element;
+import ru.nsu.oop.markdown.inline.InlineElement;
+import ru.nsu.oop.markdown.inline.Text;
 
 /**
  * Прямоугольная таблица Markdown. Первая строка служит заголовком. Выравнивание столбцов задаётся
@@ -92,9 +95,21 @@ public final class Table extends Element {
      * Выравнивание содержимого столбца.
      */
     public enum Alignment {
+        /**
+         * Выравнивание по умолчанию.
+         */
         DEFAULT("---"),
+        /**
+         * Выравнивание по левому краю.
+         */
         LEFT(":---"),
+        /**
+         * Выравнивание по центру.
+         */
         CENTER(":---:"),
+        /**
+         * Выравнивание по правому краю.
+         */
         RIGHT("---:");
 
         private final String marker;

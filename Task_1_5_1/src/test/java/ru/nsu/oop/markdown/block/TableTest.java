@@ -1,4 +1,4 @@
-package ru.nsu.oop.markdown;
+package ru.nsu.oop.markdown.block;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -6,7 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import ru.nsu.oop.markdown.inline.Text;
 
 class TableTest {
 
@@ -31,7 +33,7 @@ class TableTest {
         assertThrows(IllegalArgumentException.class,
             () -> builder.addRow(List.of(1)));
 
-        assertDoesNotThrow(
+        Assertions.assertDoesNotThrow(
             () -> builder.addRow(List.of(1, new Text.Bold("8"))));
     }
 
